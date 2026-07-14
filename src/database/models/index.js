@@ -1,0 +1,12 @@
+const sequelize = require('../../infrastructure/database/sequelize');
+const Client = require('./client.model')(sequelize);
+const Scheme = require('./scheme.model')(sequelize);
+const Product = require('./product.model')(sequelize);
+const ProductMapping = require('./product-mapping.model')(sequelize);
+const ClaimConfig = require('./claim-config.model')(sequelize);
+Client.hasMany(Scheme, { foreignKey: 'clientId', as: 'schemes' }); Scheme.belongsTo(Client, { foreignKey: 'clientId', as: 'client' });
+Scheme.hasMany(Product, { foreignKey: 'schemeId', as: 'products' }); Product.belongsTo(Scheme, { foreignKey: 'schemeId', as: 'scheme' });
+Product.hasMany(ProductMapping, { foreignKey: 'productId', as: 'mappings' }); ProductMapping.belongsTo(Product, { foreignKey: 'productId', as: 'product' });
+Client.hasMany(ProductMapping, { foreignKey: 'clientId', as: 'productMappings' }); ProductMapping.belongsTo(Client, { foreignKey: 'clientId', as: 'client' });
+Product.hasMany(ClaimConfig, { foreignKey: 'productId', as: 'claimConfigs' }); ClaimConfig.belongsTo(Product, { foreignKey: 'productId', as: 'product' });
+module.exports = { sequelize, Client, Scheme, Product, ProductMapping, ClaimConfig };

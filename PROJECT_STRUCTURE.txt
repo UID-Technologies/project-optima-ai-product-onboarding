@@ -1,0 +1,34 @@
+optima-ai-product-onboarding/
+├── src/
+│   ├── app.js
+│   ├── server.js
+│   ├── config/
+│   │   ├── index.js
+│   │   ├── env.config.js
+│   │   ├── db.config.js
+│   │   ├── sequelize-cli.config.js
+│   │   ├── security.config.js
+│   │   └── logger.config.js
+│   ├── common/
+│   │   ├── errors/
+│   │   ├── logger/
+│   │   ├── pagination/
+│   │   └── response/
+│   ├── database/
+│   │   ├── migrations/
+│   │   ├── models/
+│   │   └── seeders/
+│   ├── docs/
+│   │   └── swagger.js
+│   ├── infrastructure/
+│   │   └── database/
+│   │       └── sequelize.js
+│   ├── middleware/
+│   ├── modules/          (domain modules — to be implemented)
+│   └── routes/
+│       └── index.js
+├── .env.example
+├── .sequelizerc
+├── Dockerfile
+├── docker-compose.yml
+└── package.json
